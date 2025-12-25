@@ -1,0 +1,186 @@
+:root{
+  --bg:#0B1F3B;
+  --panel:#132C52;
+  --panel2:#163B7A;
+  --text:#FFFFFF;
+  --muted:#B6C2D1;
+  --accent:#FF8C2B;
+  --blue:#1E88E5;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at 30% 10%, rgba(30,136,229,.25), transparent 40%),
+              linear-gradient(180deg, #081a33, var(--bg));
+  color:var(--text);
+}
+
+.container{
+  min-height: 100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding: 22px;
+}
+
+/* PHONE WRAPPER */
+.phone-shell{
+  width: 390px;
+  height: 844px;
+  border-radius: 44px;
+  background: #050b16;
+  padding: 14px;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  position: relative;
+  border: 1px solid rgba(255,255,255,.10);
+}
+
+.phone-bezel{
+  width: 100%;
+  height: 100%;
+  border-radius: 34px;
+  overflow: hidden;
+  background: linear-gradient(180deg, #081a33, var(--bg));
+  position: relative;
+}
+
+.phone-notch{
+  position:absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 170px;
+  height: 32px;
+  background: rgba(0,0,0,.55);
+  border-radius: 18px;
+  z-index: 50;
+  border: 1px solid rgba(255,255,255,.08);
+}
+
+.phone-status{
+  position:absolute;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  display:flex;
+  justify-content: space-between;
+  color: rgba(255,255,255,.85);
+  font-size: 12px;
+  z-index: 60;
+  pointer-events:none;
+}
+
+.app{
+  height: 100%;
+  padding: 64px 16px 18px; /* top padding to clear notch/status */
+  overflow:auto;
+}
+
+/* UI components */
+.card{
+  background: rgba(19,44,82,.92);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px;
+  padding: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+}
+
+.h1{ font-size: 34px; margin: 0 0 6px; letter-spacing: .5px; }
+.h2{ font-size: 18px; margin: 0 0 10px; }
+.muted{ color: var(--muted); }
+
+.badge{
+  display:inline-flex;
+  gap:8px;
+  align-items:center;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(255,255,255,.08);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.spread{ display:flex; justify-content:space-between; gap:12px; align-items:center; }
+
+.btn{
+  width: 100%;
+  background: var(--accent);
+  color: #0b1f3b;
+  font-weight: 900;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor:pointer;
+}
+.btn:disabled{ opacity:.6; cursor:not-allowed; }
+
+.btn2{
+  width: 100%;
+  background: rgba(255,255,255,.08);
+  color: var(--text);
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 14px;
+  padding: 12px 14px;
+  cursor:pointer;
+}
+
+.input, select{
+  width: 100%;
+  padding: 12px 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.12);
+  background: rgba(255,255,255,.06);
+  color: var(--text);
+  outline:none;
+}
+
+.kpi{
+  background: rgba(22,59,122,.55);
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 18px;
+  padding: 14px;
+}
+.kpi .v{ font-size: 22px; font-weight: 900; }
+.kpi .l{ font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+.map{
+  height: 200px;
+  border-radius: 18px;
+  background: radial-gradient(circle at 30% 30%, rgba(30,136,229,.55), rgba(22,59,122,.35) 45%, rgba(19,44,82,.92) 75%);
+  border: 1px solid rgba(255,255,255,.08);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color: rgba(255,255,255,.85);
+  position:relative;
+  overflow:hidden;
+}
+
+.pin{
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent);
+  position:absolute;
+  left: 56%;
+  top: 46%;
+  box-shadow: 0 0 0 8px rgba(255,140,43,.2);
+}
+.truck{
+  width: 18px; height: 18px; border-radius: 4px;
+  background: #fff;
+  position:absolute;
+  left: var(--x, 18%);
+  top: var(--y, 68%);
+  opacity:.9;
+}
+.hr{ height:1px; background: rgba(255,255,255,.08); margin: 14px 0; }
+.small{ font-size: 12px; color: var(--muted); }
+
+/* Two buttons in a row helper */
+.row2{
+  display:flex; gap:10px;
+}
+.row2 > button { width: 100%; }
